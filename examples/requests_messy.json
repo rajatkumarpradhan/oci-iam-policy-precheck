@@ -1,0 +1,17 @@
+{
+  "requests": [
+    {"user_groups": ["db-admins"], "verb": "use", "resource": "db-systems",
+     "compartment": "prod-db", "expect": "allow"},
+    {"user_groups": ["devs"], "verb": "manage", "resource": "objects",
+     "compartment": "dev", "expect": "deny"},
+    {"user_groups": ["contractors"], "verb": "manage", "resource": "db-systems",
+     "compartment": "prod", "expect": "deny"},
+    {"user_groups": ["auditors"], "verb": "read", "resource": "objects",
+     "compartment": "prod", "attrs": {"tag": "audit-scope"},
+     "expect": "deny"},
+    {"user_groups": ["finance"], "verb": "read", "resource": "invoices",
+     "compartment": "prod", "expect": "allow"},
+    {"user_groups": [], "verb": "read", "resource": "objects",
+     "compartment": "dev", "expect": "deny"}
+  ]
+}
