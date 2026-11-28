@@ -1,0 +1,15 @@
+{
+  "compartments": {"prod": "root", "prod-db": "prod", "dev": "root"},
+  "statements": [
+    {"group": "db-admins", "verb": "manage", "resource": "db-systems",
+     "compartment": "prod", "where": null},
+    {"group": "devs", "verb": "read", "resource": "objects",
+     "compartment": "dev", "where": null},
+    {"group": "contractors", "verb": "manage", "resource": "all-resources",
+     "compartment": "root", "where": null},
+    {"group": "auditors", "verb": "inspect", "resource": "all-resources",
+     "compartment": "root", "where": "target.tag = 'audit-scope'"},
+    {"group": "finance", "verb": "read", "resource": "invoices",
+     "compartment": "prod", "where": null}
+  ]
+}
